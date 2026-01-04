@@ -1,0 +1,37 @@
+name: mtrans_overlay
+description: Translation app with floating button and overlay
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^2.4.9
+
+  # Floating Overlay
+  floating_overlay: ^1.0.1
+
+  # Permissions
+  permission_handler: ^11.0.1
+
+  # Google ML Kit for OCR
+  google_mlkit_text_recognition: ^0.13.0
+
+  # HTTP for API calls
+  http: ^1.1.0
+
+  # Fonts
+  google_fonts: ^6.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
