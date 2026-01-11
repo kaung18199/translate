@@ -224,6 +224,16 @@ class MainActivity: FlutterActivity() {
                     stopService(intent)
                     result.success(true)
                 }
+
+                // ✅ NEW: Hide loading spinner command
+                "hideLoadingSpinner" -> {
+                    android.util.Log.d("MainActivity", "🛑 hideLoadingSpinner called from Flutter")
+                    val intent = Intent(this, OverlayService::class.java).apply {
+                        action = OverlayService.ACTION_HIDE_SPINNER
+                    }
+                    startService(intent)
+                    result.success(true)
+                }
                 
                 "updateOverlay" -> {
                     // Backend က ရလာတဲ့ text + position data + screenshot path

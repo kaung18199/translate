@@ -58,32 +58,47 @@ class TranslationNotifier extends StateNotifier<TranslationState> {
 
   // Screenshot ယူပြီး backend ပို့မယ် (ခုတော့ demo data သုံးမယ်)
   Future<void> processScreenshot(String screenshotPath) async {
-    state = state.copyWith(isLoading: true);
+    state = state.copyWith(isLoading: true, error: null);
 
     try {
       debugPrint('📤 Processing screenshot: $screenshotPath');
 
-      // Backend ကို screenshot ပို့မယ် (demo mode မှာ fake data return လုပ်မယ်)
+      final startTime = DateTime.now();
+
+      // Backend ပို့မယ်
       final response = await _backendService.sendScreenshot(screenshotPath);
 
+      final endTime = DateTime.now();
+      final duration = endTime.difference(startTime);
+      debugPrint('⏱️ Backend response time: ${duration.inMilliseconds}ms');
+
       if (response != null) {
-        // Backend က text + position တွေ return လာပြီ
         debugPrint('✅ Received ${response.length} texts from backend');
 
-        // Overlay ကို update လုပ်မယ် (screenshot image + texts)
+        // ✅ FIRST: Hide loading spinner on floating button
+        await NativeOverlayService.hideLoadingSpinner();
+        debugPrint('✅ Loading spinner hidden');
+
+        // ✅ THEN: Show overlay with results
         await NativeOverlayService.updateOverlay(response, screenshotPath);
 
         state = state.copyWith(
           isLoading: false,
-          sourceText: response.map((e) => e.text).join('\n'),
+          sourceText: response.map((e) => 'success').join('\n'),
         );
       } else {
+        // ✅ Error case - also hide spinner
+        await NativeOverlayService.hideLoadingSpinner();
+
         state = state.copyWith(
           isLoading: false,
           error: 'Backend က response မရပါ',
         );
       }
     } catch (e) {
+      // ✅ Exception case - also hide spinner
+      await NativeOverlayService.hideLoadingSpinner();
+
       state = state.copyWith(
         isLoading: false,
         error: 'Backend Error: $e',

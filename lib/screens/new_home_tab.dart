@@ -71,7 +71,7 @@ class TranslationNotifier extends StateNotifier<TranslationState> {
 
         state = state.copyWith(
           isLoading: false,
-          sourceText: response.map((e) => e.text).join('\n'),
+          sourceText: response.map((e) => "success").join('\n'),
         );
       } else {
         state = state.copyWith(

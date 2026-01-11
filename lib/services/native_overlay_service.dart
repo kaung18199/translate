@@ -56,6 +56,16 @@ class NativeOverlayService {
     }
   }
 
+  // ✅ NEW: Hide loading spinner on floating button
+  static Future<void> hideLoadingSpinner() async {
+    try {
+      await platform.invokeMethod('hideLoadingSpinner');
+      debugPrint('✅ Command sent: hide loading spinner');
+    } catch (e) {
+      debugPrint('❌ Error hiding spinner: $e');
+    }
+  }
+
   // Stop overlay service
   static Future<void> stopService() async {
     try {
